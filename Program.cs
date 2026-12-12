@@ -1,0 +1,613 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Net.Http;
+using System.Data;
+
+namespace multitool
+{
+    internal class Program
+    {
+        static async Task Main(string[] args)
+        {
+          
+            Console.SetWindowSize(121, 29);
+            Console.SetBufferSize(121, 9001);
+            Console.SetCursorPosition(0, 0);
+
+            while (true)
+            {
+                Console.Clear();
+                Console.SetCursorPosition(0, 0);
+                Console.Title = "Raid Bot: Made by @an1spark";
+                Banner();
+                Menu();
+                ConsoleKeyInfo input = Console.ReadKey();
+                char option = input.KeyChar;
+                //fixed a bug here where Console.Writeline(option) was yk showing me what i typed for like 5 ms, removed it altogether
+                switch (option)
+                {
+                    case '1':
+                        await webhookMessage3();
+                        break;
+
+                    case '2':
+                        await webhookSpam2();
+                        break;
+
+
+                    case 'c':
+
+                        secret();
+                        break;
+
+                    case '5':
+                        Goodbye();
+                        await Task.Delay(2500);
+                        return;
+
+                    case '3':
+                       await SendNtfy();
+                        break;
+
+                    case '4':
+                      await NtfySpam();
+                        break;
+
+
+
+
+
+
+
+
+
+                }
+
+
+            }
+
+        }
+        static void Banner()
+        {
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("                    ________  ________  ___  ________          ________  ________  _________    ");
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("                   |\\   __  \\|\\   __  \\|\\  \\|\\   ___ \\        |\\   __  \\|\\   __  \\|\\___   ___\\ ");
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+            Console.WriteLine("                   \\ \\  \\|\\  \\ \\  \\|\\  \\ \\  \\ \\  \\_|\\ \\       \\ \\  \\|\\ /\\ \\  \\|\\  \\|___ \\  \\_|   ");
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+            Console.WriteLine("                    \\ \\   _  _\\ \\   __  \\ \\  \\ \\  \\ \\\\ \\       \\ \\   __  \\ \\  \\\\\\  \\   \\ \\  \\  ");
+            Console.ForegroundColor = ConsoleColor.Blue;
+            Console.WriteLine("                     \\ \\  \\\\  \\\\ \\  \\ \\  \\ \\  \\ \\  \\_\\\\ \\       \\ \\  \\|\\  \\ \\  \\\\\\  \\   \\ \\  \\  ");
+            Console.ForegroundColor = ConsoleColor.Blue;
+            Console.WriteLine("                      \\ \\__\\\\ _\\\\ \\__\\ \\__\\ \\__\\ \\_______\\       \\ \\_______\\ \\_______\\   \\ \\__\\");
+            Console.ForegroundColor = ConsoleColor.DarkBlue;
+            Console.WriteLine("                       \\|__|\\|__|\\|__|\\|__|\\|__|\\|_______|        \\|_______|\\|_______|    \\|__|");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("                                                                                 -Made By @an1spark");
+
+        }
+        static void Menu()
+        {
+            Console.WriteLine("\n-----------------------------------------------------> Discord <--------------------------------------------------------");
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine(" \n-------------------------------------------> 1.) Send A Webhook Message <-----------------------------------------------");
+            Console.ForegroundColor = ConsoleColor.DarkRed;
+            Console.WriteLine("-------------------------------------------> 2.) Spam A Webhook Message <-----------------------------------------------");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine(" \n----------------------------------------------------> ntfy.sh <---------------------------------------------------------");
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("\n-------------------------------------------> 3.) Send A POST message <--------------------------------------------------");
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+            Console.WriteLine("-------------------------------------------> 4.) Spam A POST message <--------------------------------------------------");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("\n---------------------------------------------------> Miscellaneous <----------------------------------------------------");
+            Console.ForegroundColor = ConsoleColor.DarkRed;
+            Console.WriteLine("\n----------------------------------------------------> 5.) Exit <--------------------------------------------------------");
+
+
+        }
+        static async void webhookMessage()
+        {
+            Console.Clear();
+            Banner();
+            Console.WriteLine("\n");
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("Webhook URL: ");
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+            string webhook = Console.ReadLine();
+
+
+
+            Console.ForegroundColor = ConsoleColor.Blue;
+            Console.WriteLine("Message: ");
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            string message = Console.ReadLine();
+
+            string json = $"{{\"content\":\"{message}\"}}";
+
+            using (HttpClient client = new HttpClient())
+            {
+                HttpContent content = new StringContent(json, Encoding.UTF8, "application/json");
+                client.PostAsync(webhook, content).Wait();
+            }
+
+
+
+
+
+        }
+        static async Task webhookSpam()
+        {
+            Console.Clear();
+            Banner();
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("                                               You Are Currently In Spammer Mode");
+            Console.WriteLine("\n");
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("Webhook URL: ");
+            string webhook = Console.ReadLine();
+
+            Console.ForegroundColor = ConsoleColor.Blue;
+            Console.Write("Message: ");
+            string message = Console.ReadLine();
+
+            string json = $"{{\"content\":\"{message}\"}}";
+
+            using (HttpClient client = new HttpClient())
+            {
+                while (true)
+                {
+                    HttpContent content = new StringContent(
+                        json,
+                        Encoding.UTF8,
+                        "application/json"
+                    );
+
+                    await client.PostAsync(webhook, content);
+
+
+
+                    Console.ForegroundColor = ConsoleColor.Green;
+                    Console.WriteLine("Spammed!");
+                }
+            }
+        }
+
+        static void Goodbye()
+        {
+            Console.Clear();
+            Banner();
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine(" \n                                                            Goodbye!!");
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("                                                      Closing in 5 Seconds");
+
+            Console.ResetColor();
+
+        }
+        static async Task webhookMessage2()
+        {
+            Console.Clear();
+            Banner();
+            Console.WriteLine("\n");
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("Webhook URL: ");
+            string webhook = Console.ReadLine();
+
+            Console.ForegroundColor = ConsoleColor.Blue;
+            Console.Write("Message: ");
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            string message = Console.ReadLine();
+
+            string json = $"{{\"content\":\"{message}\"}}";
+
+            try
+            {
+                using (HttpClient client = new HttpClient())
+                {
+                    HttpContent content = new StringContent(
+                        json,
+                        Encoding.UTF8,
+                        "application/json"
+                    );
+
+                    await client.PostAsync(webhook, content);
+                }
+
+                Console.Clear();
+                Banner();
+
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("\nMessage sent successfully!");
+
+                await Task.Delay(1500);
+
+                return;
+            }
+            catch (Exception ex)
+            {
+                Console.Clear();
+                Banner();
+
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("\nError sending webhook!");
+                Console.WriteLine(ex.Message);
+
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine("\nPress any key to return to the menu...");
+                Console.ReadKey();
+
+                return;
+            }
+        }
+        static async Task webhookMessage3()
+        {
+
+            Console.Clear();
+            Banner();
+
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("                                           You Are Currently In Messaging Mode!");
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("Webhook URL: ");
+            Console.ForegroundColor = ConsoleColor.Blue;
+            string webhook = Console.ReadLine();
+
+
+            if (!Uri.TryCreate(webhook, UriKind.Absolute, out Uri uri) ||
+                (uri.Scheme != Uri.UriSchemeHttp &&
+                 uri.Scheme != Uri.UriSchemeHttps))
+            {
+                Console.Clear();
+                Banner();
+
+                Console.ForegroundColor = ConsoleColor.DarkRed;
+                Console.WriteLine("\n->Error!");
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("->Invalid webhook URL :( ");
+
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine("->Press Any Key To Return To The Menu!");
+                Console.ReadKey();
+
+                return;
+            }
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("Message: ");
+            Console.ForegroundColor = ConsoleColor.Blue;
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            string message = Console.ReadLine();
+
+            string json = $"{{\"content\":\"{message}\"}}";
+
+            try
+            {
+                using (HttpClient client = new HttpClient())
+                {
+                    HttpContent content = new StringContent(
+                        json,
+                        Encoding.UTF8,
+                        "application/json"
+                    );
+
+                    HttpResponseMessage response =
+                        await client.PostAsync(webhook, content);
+
+
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        Console.Clear();
+                        Banner();
+
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("\nError sending webhook! :( ");
+                        Console.WriteLine(
+                            $"HTTP Error: {(int)response.StatusCode} {response.StatusCode}"
+                        );
+
+                        Console.ForegroundColor = ConsoleColor.Green;
+                        Console.WriteLine("Press Any Key To Return To The Menu...............");
+                        Console.ReadKey();
+
+                        return;
+                    }
+                }
+
+
+                Console.Clear();
+                Banner();
+
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("\nMessage sent successfully!");
+
+
+                await Task.Delay(1500);
+            }
+            catch (Exception ex)
+            {
+
+                Console.Clear();
+                Banner();
+
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("\nError sending webhook!");
+                Console.WriteLine(ex.Message);
+
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine("\nPress any key to return to the menu...");
+                Console.ReadKey();
+
+                return;
+            }
+        }
+
+
+        static async Task webhookSpam2()
+        {
+            Console.Clear();
+            Banner();
+
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("                                             You Are Currently In Spammer Mode");
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("                                               Press Q to exit spammer mode");
+            Console.WriteLine("\n");
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("Webhook URL: ");
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+            string webhook = Console.ReadLine();
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("Message: ");
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+            string message = Console.ReadLine();
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("Number of messages: ");
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+            if (!int.TryParse(Console.ReadLine(), out int count) ||
+                count < 1 || count > 1000)
+            {
+                Console.Clear();
+                Banner();
+                Console.ForegroundColor= ConsoleColor.Red;
+                Console.WriteLine("\n->Invalid amount!");
+                Console.ForegroundColor = ConsoleColor.DarkRed;
+                Console.WriteLine("->Press Any Key To Return To Main Menu");
+                Console.ReadKey();
+                return;
+            }
+
+            string json = $"{{\"content\":\"{message}\"}}";
+            Console.Clear();
+            Banner();
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("                                             You Are Currently In Spammer Mode");
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("                                               Press Q to exit spammer mode");
+            Console.WriteLine("\n");
+
+            using (HttpClient client = new HttpClient())
+            {
+                for (int i = 0; i < count; i++)
+                {
+
+                    if (Console.KeyAvailable)
+                    {
+                        ConsoleKey key = Console.ReadKey(true).Key;
+
+                        if (key == ConsoleKey.Q)
+                        {
+                            
+                            break;
+                        }
+                    }
+
+                    HttpContent content = new StringContent(
+                        json,
+                        Encoding.UTF8,
+                        "application/json"
+                    );
+
+                    try
+                    {
+                        await client.PostAsync(webhook, content);
+
+                        Console.ForegroundColor = ConsoleColor.Green;
+                        Console.WriteLine($"Sent {i + 1}/{count}");
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine($"\nError: {ex.Message}");
+                        Console.ForegroundColor = ConsoleColor.Yellow;
+                        Console.WriteLine("Press Any Key To Return To The Menu............");
+                        Console.ReadKey();
+                        break;
+                    }
+                }
+            }
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("\nFinished!");
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+            Console.Write("Press Any Key To Return To Main Menu");
+            Console.ReadKey();
+            Console.Clear();
+        }
+
+        static async Task SendNtfy()
+        {
+            Console.Clear();
+            Banner();
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("                                           You Are Currently In Messaging Mode!");
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("ntfy.sh Topic URL: ");
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+            string url = Console.ReadLine();
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("Message: ");
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+            string message = Console.ReadLine();
+            //PLEASEE ignore my unoptimized bullshit
+
+            using (HttpClient client = new HttpClient())
+            {
+                try
+                {
+                    HttpResponseMessage response = await client.PostAsync(
+                        url,
+                        new StringContent(message, Encoding.UTF8, "text/plain")
+                    );
+
+                    if (response.IsSuccessStatusCode)
+                    {
+                        Console.Clear();
+                        Banner();
+                        Console.ForegroundColor = ConsoleColor.Green;
+                        Console.WriteLine("                                           You Are Currently In Messaging Mode!");
+                        Console.ForegroundColor = ConsoleColor.Cyan;
+                        Console.WriteLine("\nMessage sent successfully!");
+                        Console.ForegroundColor = ConsoleColor.DarkCyan;
+                        Console.WriteLine("Press Any Key To Return To Main Menu :3");
+                    }
+                    else
+                    {
+                        Console.Clear();
+                        Banner();
+                        Console.ForegroundColor = ConsoleColor.Green;
+                        Console.WriteLine("                                           You Are Currently In Messaging Mode!");
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine($"\n->Error: {response.StatusCode}");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.Clear();
+                    Banner();
+                    Console.ForegroundColor = ConsoleColor.Green;
+                    Console.WriteLine("                                           You Are Currently In Messaging Mode!");
+                    Console.ForegroundColor= ConsoleColor.Red;
+                    Console.WriteLine($"\n->Error:\n{ex.Message}");
+                }
+            }
+
+            Console.ReadKey();
+        }
+        static async Task NtfySpam()
+        {
+            Console.Clear();
+            Banner();
+
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("                                             You Are Currently In Spammer Mode");
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("                                               Press Q to exit spammer mode");
+            Console.WriteLine("\n");
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("ntfy.sh Topic URL: ");
+
+            Console.ForegroundColor= ConsoleColor.DarkCyan;
+            string url = Console.ReadLine();
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("Message: ");
+
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+            string message = Console.ReadLine();
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("Number of messages: ");
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+            if (!int.TryParse(Console.ReadLine(), out int count) ||
+                count < 1 || count > 1000)
+            {
+                Console.ForegroundColor = ConsoleColor.DarkRed;
+                Console.WriteLine("Invalid amount!");
+                Console.ReadKey();
+                return;
+            }
+
+            Console.Clear();
+            Banner();
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("                                             You Are Currently In Spammer Mode");
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("                                               Press Q to exit spammer mode");
+            Console.WriteLine("\n");
+
+            using (HttpClient client = new HttpClient())
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    if (Console.KeyAvailable &&
+                        Console.ReadKey(true).Key == ConsoleKey.Q)
+                        break;
+
+                    try
+                    {
+                        using (var content = new StringContent(
+                            message, Encoding.UTF8, "text/plain"))
+                        using (var response = await client.PostAsync(url, content))
+                        {
+                            if (!response.IsSuccessStatusCode)
+                            {
+                               
+                                Console.WriteLine($"Error: {response.StatusCode}");
+                                break;
+                            }
+                        }
+                        
+                        Console.ForegroundColor = ConsoleColor.Green;
+                        Console.WriteLine($"Sent {i + 1}/{count}");
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.ForegroundColor = ConsoleColor.DarkRed;
+                        Console.WriteLine($"Error: {ex.Message}");
+                        break;
+                    }
+                }
+            }
+            Console.ForegroundColor= ConsoleColor.Cyan;
+            Console.WriteLine("\nFinished!");
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+            Console.WriteLine("Press Any Key To Return To Main Menu");
+            Console.ReadKey();
+
+            Console.Clear();
+            Banner();
+        }
+
+        static void secret()
+        {
+            Console.Clear();
+            Banner();
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine("\n                                    ouuuuuuuuu shi you found my secret message :p ");
+            Console.WriteLine("                               dm me on instagram with a screenshot of this page XD");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("                                                @femboyslovekhalid");
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine("                                     Press Any Key To Return Back To da menu");
+            Console.ReadKey();
+        }
+    }
+
+
+}
+
