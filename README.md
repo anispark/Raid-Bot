@@ -1,5 +1,5 @@
-# Raid Bot (beta)
-Raid Bot (beta) is a tool which lets people send or spam a message,
+# Raid Bot 
+Raid Bot is a tool which lets people spam messages
 The supported platforms are:
 1.) Discord
 2.) ntfy.sh
